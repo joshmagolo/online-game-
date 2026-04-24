@@ -1,31 +1,31 @@
 
 
-//  CLI input/output
+//  CLI COMMANDS
 const readline = require('readline');
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
 });
 
-// Trivia questions
+// The  questions
 const questions = [
   {
-    question: "What is the capital of Kenya?",
-    options: ["A. Nairobi", "B. Mombasa", "C. Kisumu", "D. Nakuru"],
-    answer: "A"
+    question: "What is the capital of Uganda?",
+    options: ["1. KAMPALA", "2.JINJA", "3. MBALE", "4. MASAKA"],
+    answer: "1"
   },
   {
-    question: "Which language runs in a web browser?",
-    options: ["A. Python", "B. Java", "C. C++", "D. JavaScript"],
-    answer: "D"
+    question: "Which is the largest mammal?",
+    options: ["1. Blue Whale", "2. Elephant", "3.Girrafe", "4. Hippopotomus"],
+    answer: "1"
+
   },
   {
-    question: "What does CLI stand for?",
+    question: "What does KM stand for?",
     options: [
-      "A. Command Line Interface",
-      "B. Computer Linked Input",
-      "C. Code Level Integration",
-      "D. Central Logic Interface"
+      "A. Kilometer",
+      "B. Kommittee"
+      
     ],
     answer: "A"
   }
@@ -33,29 +33,41 @@ const questions = [
 
 let score = 0;
 let index = 0;
-const TIME_LIMIT = 10; // seconds
+const Time_Limit=100 // seconds
+//Function to ask questions
 
-function askQuestion() {
-  if (index >= questions.length) {
+function askQuestion ()  {if (index >= questions.length) {
     return endGame();
   }
 
+}
+
+    if (index >= questions.length) {
+    return endGame();
+}
+    {if (index >= questions.length) {
+    return endGame();}
+
+    };
+
+  
+
   const q = questions[index];
 
-  console.log(`\n📌 Question ${index + 1}: ${q.question}`);
+  console.log(`\n Question ${index + 1}: ${q.question}`);
   q.options.forEach(opt => console.log(opt));
 
-  let timeLeft = TIME_LIMIT;
-  console.log(`⏳ You have ${TIME_LIMIT} seconds`);
+  let timeLeft = TIME_LIMIT = 10; // seconds;
+  console.log(` You have ${TIME_LIMIT}  seconds`);
 
-  // Timer countdown
+  // Countdown
   const timer = setInterval(() => {
-    process.stdout.write(`\r⏱️ Time left: ${timeLeft}s `);
+    process.stdout.write(`\r Time left: ${timeLeft}s `);
     timeLeft--;
 
     if (timeLeft < 0) {
       clearInterval(timer);
-      console.log("\n⏰ Time's up! Moving on...");
+      console.log("\ Time's up! Moving on...");
       index++;
       askQuestion();
     }
@@ -65,33 +77,28 @@ function askQuestion() {
     clearInterval(timer);
 
     if (answer.trim().toUpperCase() === q.answer) {
-      console.log("✅ Correct!");
+      console.log(" Correct!");
       score++;
     } else {
-      console.log(`❌ Wrong! Correct answer: ${q.answer}`);
+      console.log(` Wrong! Correct answer: ${q.answer}`);
     }
 
     index++;
     askQuestion();
   });
-}
+//Function to end the game
 
 function endGame() {
-  console.log("\n🎉 Game Over!");
-  console.log(`📊 Final Score: ${score}/${questions.length}`);
+  console.log("Game Over!");
+  console.log(`Final Score: ${score}/${questions.length}`);
 
-  const percent = (score / questions.length) * 100;
-
-  if (percent === 100) console.log("🏆 Excellent!");
-  else if (percent >= 70) console.log("👏 Great job!");
-  else if (percent >= 40) console.log("🙂 Not bad!");
-  else console.log("📚 Try again!");
+  
 
   rl.close();
 }
 
 // Start game
-console.log("🎮 Welcome to CLI Trivia Game!");
+console.log(" Welcome to CLI Trivia Game!");
 askQuestion();
  
 
